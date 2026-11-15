@@ -1,0 +1,20 @@
+{
+  "name": "biohac-video-studio",
+  "description": "Production-grade vertical Reel compositing (CPU OpenCV/Pillow/FFmpeg) and Blender 5.x Cycles GPU 3D product animation helpers for Biohac.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Szymon Bubała",
+    "url": "https://storekite.ai"
+  },
+  "homepage": "https://github.com/Bubiec/agent-skills",
+  "repository": "https://github.com/Bubiec/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "reels",
+    "blender",
+    "ffmpeg",
+    "3d-cgi",
+    "biohac"
+  ]
+}

@@ -51,6 +51,21 @@
         "3d-cgi",
         "biohac"
       ]
+    },
+    {
+      "name": "idiotproof-instructions",
+      "source": "./plugins/idiotproof-instructions",
+      "description": "Zero-friction manual step-by-step instructions when an agent hits a human-only auth, dashboard, or secret-setup wall: direct URLs with UI fallbacks, per-step time estimates, shell-native commands, gitignored secret handoff, and an explicit resume trigger.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "instructions",
+        "human-in-the-loop",
+        "handoff",
+        "productivity",
+        "adhd",
+        "secrets"
+      ]
     }
   ]
 }

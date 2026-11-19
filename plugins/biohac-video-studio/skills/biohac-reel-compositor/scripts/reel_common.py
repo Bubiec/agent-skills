@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-PROJECT_ROOT = r"C:\Projects\video-editor\Artifacts\biohac-focus-nowa-reklama-20261109"
+PROJECT_ROOT = os.environ.get("REEL_PROJECT_ROOT", ".")
 LOOKDEV_DIR = os.path.join(PROJECT_ROOT, "09_lookdev", "v005", "P0")
 LOGO_WHITE_PATH = os.path.join(PROJECT_ROOT, "07_assets", "biohac-logo-white.png")
 

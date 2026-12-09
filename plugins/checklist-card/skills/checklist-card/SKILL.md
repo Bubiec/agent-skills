@@ -9,7 +9,7 @@ Turn an existing checklist into cards of exactly the format below. The person's 
 
 ## Format
 
-- Card 76 x 86 mm, both top corners clipped 16 x 4 mm, four cards per A4 sheet.
+- Card 76 x 86 mm, both top corners clipped 16 x 4 mm, six cards per A4 sheet (2 x 3).
 - Front: a title and exactly 5 rows. A step fits on up to 2 lines, about 60 characters.
 - Back: a short title and "↑ Pull out". They show through two round openings in the holder, so the back title has at most 24 characters and no word over 12.
 - Print on A4, double-sided, flip on long edge, 100% scale, with background graphics on.

@@ -9,7 +9,8 @@ import sys
 WIDTH, HEIGHT = 76, 86
 CLIP_W, CLIP_H = 16, 4
 ROWS = 5
-PER_PAGE = 4
+TOP, GAP = 9, 6  # mm: 3 x 86 + 2 x 6 = 270 mm, ends 18 mm above the bottom edge
+PER_PAGE = 6  # 2 columns x 3 rows
 # Row centres from the card's bottom edge and the back labels, mm.
 CENTERS = [62.5, 48.5, 34.5, 20.5, 6.5]
 TITLE_BOTTOM, TITLE_TOP = 69.5, 81.5
@@ -55,7 +56,7 @@ def cut_line():
 def position(index, back):
     x = 20 + 88 * (index % 2)
     # A long-edge flip mirrors the sheet horizontally.
-    return (210 - x - WIDTH if back else x), 25 + (HEIGHT + 6) * (index // 2)
+    return (210 - x - WIDTH if back else x), TOP + (HEIGHT + GAP) * (index // 2)
 
 
 def front(card):

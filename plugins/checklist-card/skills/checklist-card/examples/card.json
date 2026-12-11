@@ -10,7 +10,8 @@
         "Check the heating and the hob",
         "Water the plants",
         "Lock the door"
-      ]
+      ],
+      "icons": ["battery-charging", "blinds", "flame", "sprout", "lock"]
     }
   ]
 }

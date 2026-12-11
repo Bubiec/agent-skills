@@ -14,6 +14,10 @@ everything in this repository that is not code is licensed under the
 
 Code (`*.py` files and CI workflows) is licensed under the MIT License in [LICENSE](LICENSE).
 
+The icons in `plugins/checklist-card/skills/checklist-card/assets/icons/` come from
+[Lucide](https://lucide.dev) under the ISC licence (some under MIT from Feather);
+see the `LICENSE.txt` next to them.
+
 The product photos, generated result images and branding in `docs/gallery/`
 are excluded from CC BY 4.0 and provided only as workflow demonstrations.
 See [gallery usage notes](docs/gallery/README.md#usage).

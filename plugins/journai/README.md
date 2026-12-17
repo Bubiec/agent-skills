@@ -2,6 +2,8 @@
 
 Zaplanuj wyjazd po polsku i zabierz w drogę jeden plik HTML. Przykład to fikcyjna wyprawa w góry. Cztery osoby jeżdżą na nartach, dwie spacerują. Porównaj terminy i sprawdź, jak zmieni się budżet, kiedy jedna osoba wybierze karnet na dwa dni.
 
+[Pobierz JournAI (ZIP)](https://github.com/Bubiec/agent-skills/releases/download/journai-v0.1.0/journai.zip) · [Pobierz przykład HTML](https://github.com/Bubiec/agent-skills/releases/download/journai-v0.1.0/JournAI-demo.html)
+
 ## Zacznij w przeglądarce
 
 Jeśli masz plik **JournAI-demo.html**, otwórz go w przeglądarce z włączonym JavaScriptem. Możesz go też wygenerować z kodu poniżej.
@@ -53,4 +55,4 @@ node plugins/journai/skills/journai/tests/starter.cjs out/journai-release/JournA
 node plugins/journai/skills/journai/tests/portability.cjs out/journai-release/JournAI-demo.html
 ```
 
-Code is covered by the repository’s [MIT license](../../LICENSE). Instructions and documentation follow its [content license](../../LICENSE-CONTENT.md).
+The entire JournAI plugin, including instructions, documentation and bundled assets, is licensed under [MIT](skills/journai/LICENSE).

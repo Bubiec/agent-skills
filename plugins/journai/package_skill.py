@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent / "skills" / "journai"
 FILES = {
-    "": "SKILL.md",
+    "": "SKILL.md LICENSE",
     "agents": "openai.yaml",
     "assets": "guide.html trip.json v6.css v6.html",
     "references": "flow.md profiles.md start.md",
@@ -50,6 +50,8 @@ def main():
         unpacked = staging / "journai"
         subprocess.run([*python, unpacked / "scripts/public_check.py"], check=True)
         subprocess.run([*python, unpacked / "tests/demo.py", demo], check=True)
+        with demo.open("ab") as output:
+            output.write(b"\n<!--\n" + (unpacked / "LICENSE").read_bytes() + b"\n-->\n")
         target.mkdir(parents=True)
         for file in (archive, demo):
             data = file.read_bytes()

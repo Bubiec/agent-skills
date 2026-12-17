@@ -231,6 +231,8 @@ No credentials live in this repository or in any job file. Image generation auth
 
 ## License
 
+The entire [JournAI plugin](plugins/journai/), including instructions, documentation and assets, is licensed under [MIT](plugins/journai/skills/journai/LICENSE). The following defaults apply to the rest of the repository.
+
 - Code (`*.py`, workflows): [MIT](LICENSE).
 - Prompts, modules, documentation and code examples: [CC BY 4.0](LICENSE-CONTENT.md). Use them, change them, sell what you make with them; credit "Szymon Bubała, github.com/Bubiec/agent-skills".
 - The Biohac product photos, result images and branding in `docs/gallery/` are demonstration assets, excluded from that content license. See [gallery usage notes](docs/gallery/README.md#usage).

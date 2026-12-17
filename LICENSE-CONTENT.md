@@ -1,5 +1,7 @@
 # Content license: CC BY 4.0
 
+Exception: the entire plugins/journai directory is licensed under [MIT](plugins/journai/skills/journai/LICENSE) and excluded from this content license.
+
 Copyright (c) 2026 Szymon Bubała
 
 Except for the demonstration images and Biohac branding in `docs/gallery/`,

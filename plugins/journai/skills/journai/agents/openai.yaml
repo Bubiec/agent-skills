@@ -1,0 +1,14 @@
+interface:
+  display_name: JournAI
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  short_description: Planuj podróże krok po kroku z przewodnikiem HTML offline
+  default_prompt: Użyj $journai, aby zaplanować podróż od wyboru bazy do planu dnia
+    i kosztów.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

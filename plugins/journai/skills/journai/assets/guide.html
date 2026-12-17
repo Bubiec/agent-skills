@@ -1,0 +1,78 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JournAI · @TITLE@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14243e;background:#f4f7fb;font:15px/1.6 "Inter",system-ui,sans-serif;overflow-wrap:anywhere}
+main,.wrap{width:min(1100px,92%);margin:auto}header,.bar,nav,.strip,.stats,.pin,.progress,label{display:flex;align-items:center}header,.bar{background:white}.bar{height:66px;gap:12px}.logo{font-weight:850;font-size:23px;letter-spacing:-1px}.logo span,small,a{color:#036cbe}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dfe7ef;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:650}button:hover,.pin:hover{background:#eaf5ff}.bar button{margin-left:auto;font-size:13px}
+.hero{background:linear-gradient(112deg,#0b213e,#164777 61%,#52adcc);position:relative;color:white;overflow:hidden}.hero .wrap{position:relative;padding:41px 0 46px}.art{position:absolute;height:100%;right:max(0px,(100% - 1550px)/2);bottom:0}.plain .art{display:none}
+small{font-size:11px;font-weight:800;letter-spacing:1.55px;text-transform:uppercase}.hero small{color:#a7eaff;letter-spacing:2.6px}
+h1,h2{line-height:1.15;letter-spacing:-.04em;margin:0}h1{font-size:clamp(38px,6vw,76px);margin:7px 0 20px;max-width:70%}.stats{gap:10px 18px;font-size:14px;font-weight:550;flex-wrap:wrap;text-shadow:0 1px 5px #102746}.stats span+span{border-left:1px solid #ffffff66;padding-left:17px}
+.menu{position:sticky;top:0;background:white;box-shadow:0 2px 6px #1935510a;z-index:2}nav,.strip{overflow:auto;scrollbar-width:thin}nav{gap:22px}nav button{white-space:nowrap;border:none;border-bottom:3px solid transparent;padding:17px 5px;border-radius:0;color:#586980;font-size:14px}
+nav [aria-pressed=true]{color:#056ab8;border-color:#0284d5}
+main{padding:26px 0 70px}.strip{gap:10px;padding-bottom:21px}.strip button{flex:1;min-width:76px;padding:10px 6px;font-size:17px;letter-spacing:-.4px}.strip small{display:block;color:inherit;font-size:10px;opacity:.85}
+.strip [aria-pressed=true]{background:#066ac4;color:white;border-color:#066ac4;box-shadow:0 5px 12px #047dd526}
+article,.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}article{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+article,.strip,.panel>section:only-of-type:first-child,#slot,footer,.progress{grid-column:1/-1}.panel:has(article){display:block}section,footer{background:white;border:1px solid #e1e9f2;border-radius:20px;padding:26px;box-shadow:0 5px 16px #11345105;color:#43546b}h2,b{color:#11223b}h2{font-size:21px;margin-bottom:16px}article>section h2{font-size:29px;margin:6px 0 24px}
+.step{position:relative;margin-left:7px;padding:0 0 24px 26px;border-left:2px solid #dbeafe}.step:last-child{padding-bottom:0;border-color:transparent}.step:before{content:'';position:absolute;left:-7px;top:6px;width:10px;height:10px;background:#1581d8;border:1px solid white;box-shadow:0 0 0 4px #e4f4ff;border-radius:50%}.step b{display:block;margin-bottom:6px;font-size:16px}.step:nth-of-type(2):before{background:#0b9886;box-shadow:0 0 0 4px #d6f6ed}
+a{text-decoration:none}a:hover{text-decoration:underline}.ref{display:inline-block;font-size:11px;background:#eef6ff;padding:1px 5px;border-radius:6px}aside section+section{margin-top:16px}.note{background:#fff7e6;border-color:#f5deb2;color:#85460f;font-size:14px}.note h2{color:#86430a;font-size:17px;margin-bottom:8px}.pin{padding:11px 0;gap:10px;border-top:1px solid #edf2f7;font-weight:600;font-size:14px}.pin svg{width:18px;height:20px}.pin span{margin-left:auto}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:14px}form label{display:block;font-size:13px}select,input{width:100%;margin-top:5px;font-size:16px}output{display:block;white-space:pre-line;background:#103459;color:white;padding:18px;border-radius:12px;margin:18px 0;line-height:2}.checks label{gap:12px;cursor:pointer;padding:9px 0;border-top:1px solid #eef2f6}input[type=checkbox]{width:20px;height:20px;accent-color:#008b77;flex-shrink:0}.checks :checked+span{text-decoration:line-through;color:#66798b}.progress{gap:20px}progress{flex:1;min-width:0;accent-color:#008b77}footer{columns:2;font-size:14px}footer p{break-inside:avoid}p:last-child{margin-bottom:0}.end{font-size:13px;color:#63768d;margin-top:24px}.print,[hidden]{display:none!important}
+@media(min-width:741px) and (max-width:1140px){.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b213ed9 22%,#0b213e88 57%,transparent 80%)}.hero .wrap{z-index:1}}@media(max-width:900px){.art{right:-85px}.stats{max-width:52%}.stats span:last-child{border:0;padding:0}.hero .wrap{padding:25px 0}.bar{height:56px}.bar small{display:none}nav{gap:12px}}
+@media(max-width:740px){article,.panel{display:block}section{margin-bottom:15px;padding:20px}footer{columns:1}.art{height:155px;right:-60px}.hero .wrap{padding:20px 0 135px}.stats{max-width:100%;font-size:12px;gap:4px 10px}.stats span:last-child{width:100%}h1{margin:5px 0 10px}main{padding-top:16px}.strip{gap:6px;padding-bottom:15px}.strip button{min-width:62px;font-size:15px}article>section h2{font-size:24px}.step{padding-left:17px}nav button{padding:14px 4px}.bar button{padding:7px 12px}}
+@media print{.menu,.strip,header,form,.art{display:none!important}.hero,body,output{background:white;color:black}.panel,.print,article,.panel[hidden],article[hidden]{display:block!important}.stats{text-shadow:none}.hero .wrap{padding:10px 0}section{break-inside:avoid;margin:10px 0;padding:12px}body{font-size:10pt}.print{margin-top:18px}main{width:100%}}
+</style>
+<header><div class="wrap bar"><svg width="36" height="36" viewBox="0 0 36 36"><defs><symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol></defs><rect width="36" height="36" rx="11" fill="#087bd4"/><path d="M5 26 15 9l6 10 3-5 7 12Z" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg><div class="logo">Journ<span>AI</span></div><small> &nbsp; / &nbsp; @STATUS@</small><button onclick="window.print()">Drukuj / PDF</button></div></header>
+<div class="hero @SCENE@">
+<svg class="art" viewBox="0 0 760 280" aria-hidden="true"><defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient><mask id="fog"><rect width="760" height="280" fill="url(#fade)"/></mask><path id="tree" d="M0 -63 -8 -40 -4 -42 -13 -24 -7 -28 -17 -5 -3 -9 -3 8 3 8 3 -9 17 -5 7 -28 13 -24 4 -42 8 -40Z"/></defs>
+<g mask="url(#fog)"><circle cx="545" cy="103" r="83" fill="#ffffff15"/><circle cx="545" cy="103" r="65" fill="#ffe2a8"/>
+<path fill="#9ad5ec" d="M0 235 242 139 320 158 380 107 460 169 548 147 640 77 702 121 760 82V280H0Z"/>
+<path fill="#5086af" d="M0 243 221 160 296 183 362 118 393 99 405 62 423 58 432 85 451 39 473 35 486 74 494 67 505 104 515 91 530 101 548 138 590 161 670 113 760 166V280H0Z"/>
+<path fill="#effaff" d="M144 209 296 183 362 118 393 99 405 62 423 58 408 87 402 120 372 139 389 115 351 147 337 167 378 151 317 191ZM397 157 432 85 451 39 473 35 455 56 442 108 462 85 430 140 444 129 419 172 423 146 357 203ZM468 117 486 74 494 67 485 116 476 126 486 120 458 171ZM496 154 515 91 530 101 517 108 517 138 539 127 528 156 551 149 590 161 520 163 454 206Z"/>
+<path fill="#275885" d="M120 262 309 185 398 207 484 171 531 187 649 121 656 97 675 84 702 124 760 115V280H0Z"/>
+<path fill="#c8e8f7" d="M400 211 484 171 531 187 649 121 656 97 675 84 659 129 623 145 653 140 583 164 602 162 546 196 489 180Z"/>
+<path fill="#153d66" d="M0 220Q211 183 468 248L760 131V280H0Z"/><g fill="#0b2949"><use href="#tree" transform="translate(0 282) scale(0.30)"/><use href="#tree" transform="translate(13 284) scale(0.57)"/><use href="#tree" transform="translate(26 285) scale(0.93)"/><use href="#tree" transform="translate(39 287) scale(0.79)"/><use href="#tree" transform="translate(52 288) scale(0.37)"/><use href="#tree" transform="translate(65 289) scale(0.38)"/><use href="#tree" transform="translate(78 289) scale(0.79)"/><use href="#tree" transform="translate(91 289) scale(0.93)"/><use href="#tree" transform="translate(104 288) scale(0.56)"/><use href="#tree" transform="translate(117 287) scale(0.30)"/><use href="#tree" transform="translate(130 286) scale(0.57)"/><use href="#tree" transform="translate(143 284) scale(0.93)"/><use href="#tree" transform="translate(156 282) scale(0.78)"/><use href="#tree" transform="translate(169 280) scale(0.37)"/><use href="#tree" transform="translate(182 278) scale(0.38)"/><use href="#tree" transform="translate(195 277) scale(0.80)"/><use href="#tree" transform="translate(208 275) scale(0.93)"/><use href="#tree" transform="translate(221 274) scale(0.56)"/><use href="#tree" transform="translate(234 273) scale(0.30)"/><use href="#tree" transform="translate(247 272) scale(0.58)"/><use href="#tree" transform="translate(260 272) scale(0.93)"/><use href="#tree" transform="translate(273 272) scale(0.78)"/><use href="#tree" transform="translate(286 273) scale(0.37)"/><use href="#tree" transform="translate(299 273) scale(0.39)"/><use href="#tree" transform="translate(312 274) scale(0.80)"/><use href="#tree" transform="translate(325 275) scale(0.92)"/><use href="#tree" transform="translate(338 276) scale(0.55)"/><use href="#tree" transform="translate(351 277) scale(0.30)"/><use href="#tree" transform="translate(364 277) scale(0.59)"/><use href="#tree" transform="translate(377 278) scale(0.94)"/><use href="#tree" transform="translate(390 277) scale(0.77)"/><use href="#tree" transform="translate(403 277) scale(0.36)"/><use href="#tree" transform="translate(416 275) scale(0.39)"/><use href="#tree" transform="translate(429 273) scale(0.81)"/><use href="#tree" transform="translate(442 271) scale(0.92)"/><use href="#tree" transform="translate(455 269) scale(0.55)"/><use href="#tree" transform="translate(468 265) scale(0.30)"/><use href="#tree" transform="translate(481 262) scale(0.59)"/><use href="#tree" transform="translate(494 259) scale(0.94)"/><use href="#tree" transform="translate(507 255) scale(0.77)"/><use href="#tree" transform="translate(520 252) scale(0.36)"/><use href="#tree" transform="translate(533 248) scale(0.39)"/><use href="#tree" transform="translate(546 245) scale(0.81)"/><use href="#tree" transform="translate(559 242) scale(0.92)"/><use href="#tree" transform="translate(572 240) scale(0.54)"/><use href="#tree" transform="translate(585 237) scale(0.30)"/><use href="#tree" transform="translate(598 235) scale(0.60)"/><use href="#tree" transform="translate(611 234) scale(0.94)"/><use href="#tree" transform="translate(624 232) scale(0.76)"/><use href="#tree" transform="translate(637 231) scale(0.36)"/><use href="#tree" transform="translate(650 229) scale(0.40)"/><use href="#tree" transform="translate(663 228) scale(0.81)"/><use href="#tree" transform="translate(676 226) scale(0.92)"/><use href="#tree" transform="translate(689 224) scale(0.54)"/><use href="#tree" transform="translate(702 222) scale(0.30)"/><use href="#tree" transform="translate(715 219) scale(0.60)"/><use href="#tree" transform="translate(728 216) scale(0.94)"/><use href="#tree" transform="translate(741 212) scale(0.76)"/><use href="#tree" transform="translate(754 207) scale(0.35)"/><use href="#tree" transform="translate(767 202) scale(0.40)"/><path d="M0 258Q480 311 760 188V280H0Z"/></g></g></svg>
+<div class="wrap"><small>@REGION@</small><h1>@HEAD@</h1><div class="stats">@STATS@</div></div></div>
+<div class="menu"><nav class="wrap">@NAV@</nav></div>
+<main>@PANELS@<div class="end">JournAI &nbsp; / &nbsp; @META@</div></main>
+<template id="links">@SOURCES@</template>
+<section id="sim" hidden data-json="@CALC@"><h2>Policz swój wariant</h2><form></form><output aria-live="polite"></output><small>Symulacja w PLN · nie zmienia planu</small></section>
+<script>
+const $=q=>document.querySelector(q), list=q=>Array.from(document.querySelectorAll(q));
+if($('footer'))$('footer').append($('#links').content);
+if($('#slot'))$('#slot').append($('#sim'));
+function switcher(a,b){
+const buttons=list(a),panels=list(b);
+function show(index){
+buttons.forEach((v,i)=>v.setAttribute('aria-pressed',i===index));
+panels.forEach((v,i)=>v.hidden=i!==index)
+}
+buttons.forEach((v,i)=>v.onclick=()=>{show(i);v.parentElement.scrollLeft=v.offsetLeft-v.parentElement.offsetLeft-(v.parentElement.clientWidth-v.clientWidth)/2;
+const y=$('.menu').getBoundingClientRect().top;if(y<0)window.scrollBy(0,y)});
+show(0)}
+switcher('nav button','.panel');switcher('.strip button','article');
+const checks=list('.checks input'),key=document.title+$('.end').textContent;
+function refresh(){
+let n=checks.filter(v=>v.checked).length;
+$('.progress b').textContent='Gotowe: '+n+' / '+checks.length;
+$('progress').max=checks.length;$('progress').value=n;
+}
+if(checks.length){checks.forEach((v,i)=>{
+try{v.checked=localStorage.getItem(key+i)==='1'}catch{}
+v.onchange=()=>{refresh();try{localStorage.setItem(key+i,v.checked?'1':'0')}catch{}}
+});refresh()}
+const sim=document.querySelector('#sim'),c=JSON.parse(sim.dataset.json);
+if(c){
+const f=sim.querySelector('form'),out=sim.querySelector('output');
+for(const [k,label,options] of [['row','Osoby',c.rows.map(r=>r[0])],['term','Pobyt',c.dates],['cars','Samochody'],['km','km / auto łącznie'],['consumption','l / 100 km'],['fuel','zł / litr'],['road','Opłaty zł / auto'],['rate','EUR w PLN'],['pass','Karnet €'],['common','Wspólne zł/os.']]){
+const l=document.createElement('label'),x=document.createElement(options?'select':'input');l.textContent=label;x.name=k;
+if(options)options.forEach((v,i)=>x.add(new Option(v,i,false,k==='row'&&v===Number('@PEOPLE@'))));
+else{x.type='number';x.required=true;x.step=k==='cars'?1:'any';x.min=['cars','rate'].includes(k)?1:0;x.value=c[k]}
+l.append(x);f.append(l)}
+f.onsubmit=e=>e.preventDefault();
+function update(){
+if(!f.checkValidity()){out.textContent='Sprawdź pola kosztów.';return}
+const v=k=>Number(f.elements.namedItem(k).value),r=c.rows[v('row')],n=r[0],passive=c.passive;
+const drive=(v('km')*v('consumption')*v('fuel')/100+v('road'))*v('cars')/n;
+const stay=(r[1+v('term')]/n+c.tax)*c.nights*v('rate'),base=stay+drive+v('common'),a=base+c.activeExtra+v('pass')*v('rate'),b=base+c.passiveExtra;
+const money=x=>Math.round(x).toLocaleString('pl-PL')+' zł';
+out.textContent='Nocleg / os. '+money(stay)+'   ·   Dojazd / os. '+money(drive)+'\nZ karnetem × '+(n-passive)+': '+money(a)+' / os.   ·   Bez karnetu × '+passive+': '+money(b)+' / os.\nRazem: '+money(a*(n-passive)+b*passive)+'   ·   Różnica między terminami: '+money(Math.abs(r[1]-r[2])*c.nights*v('rate'))+' / grupa'}
+f.oninput=update;update();sim.hidden=false}
+</script></html>

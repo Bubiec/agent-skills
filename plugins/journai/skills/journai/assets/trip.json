@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "version": 1,
+  "title": "",
+  "status": "Szkic",
+  "start": null,
+  "end": null,
+  "people": null,
+  "sections": [
+    {
+      "id": "route",
+      "title": "Trasa i noclegi",
+      "items": []
+    },
+    {
+      "id": "open",
+      "title": "Do decyzji",
+      "items": []
+    },
+    {
+      "id": "logistics",
+      "title": "Dojazd i dokumenty",
+      "items": []
+    },
+    {
+      "id": "guide",
+      "title": "Przewodnik",
+      "items": []
+    },
+    {
+      "id": "packing",
+      "title": "Przed wyjazdem",
+      "items": []
+    }
+  ],
+  "days": [],
+  "costs": [],
+  "sources": []
+}

@@ -1,0 +1,53 @@
+#jp-head,#jp-tail{display:none}
+@page{
+  size:A4 portrait;margin:13mm 14mm 15mm;
+  @bottom-left{content:"JournAI   /   Plan podróży";font:8pt system-ui,sans-serif;color:#3e586c}
+  @bottom-right{content:counter(page) "   /   " counter(pages);font:8pt system-ui,sans-serif;color:#3e586c}
+}
+@media print{
+  html,html[data-theme]{color-scheme:light;--bg:white;--card:white;--accent:#075b74;--muted:#35546b;--ink:#172e3c;--line:#b8cbd3}
+  body{margin:0;color:var(--ink);font:9.4pt/1.35 system-ui,sans-serif;background:white;overflow-wrap:anywhere}
+  body>:not(.shell),.shell>:not(main),main>:not(#jp-head,#jp-tail,#itinerary),
+  #itinerary .it-actions,#itinerary .it-strip,#itinerary .it-places,#itinerary .jp-private{display:none!important}
+  #itinerary .source,#jp-tail .source{display:none!important}
+  #itinerary .source[data-jp-ref],#jp-tail .source[data-jp-ref]{display:inline!important;color:var(--accent);font-size:0;line-height:0}
+  #itinerary .source[data-jp-ref]::after,#jp-tail .source[data-jp-ref]::after{content:"[" attr(data-jp-ref) "]";font:600 6.5pt/1 system-ui,sans-serif;vertical-align:super}
+  #itinerary .source svg,#jp-tail .source svg{display:none!important}
+  body .shell,body .shell main,#jp-head,#jp-tail,main #itinerary:not([data-omit]){
+    display:block!important;width:100%;margin:0;padding:0;max-width:none;overflow:visible
+  }
+  body .shell :is(h1,h2,h3,p,ol,li){margin:0}
+  body .shell :is(h1,h2,h3){font-family:inherit;font-weight:720;break-after:avoid}
+  #jp-head,.jp-stay,.jp-prices,.jp-info,.jp-task,.jp-list>section,#itinerary .it-day,
+  #itinerary .it-option,#itinerary li{break-inside:avoid}
+  #jp-head{font-variant-numeric:tabular-nums}
+  #jp-head .jp-stripe,#jp-head .jp-title{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+  #jp-head .jp-stripe{padding:0 0 2mm;font-size:8pt;text-transform:uppercase;letter-spacing:1pt;color:var(--accent);border-bottom:1pt solid}
+  #jp-head .jp-title{margin:2mm 0 1mm;font-size:11pt}
+  #jp-head h1{font-size:21pt;line-height:1.16}
+  #jp-head .jp-title>b{white-space:nowrap}
+  #jp-head .jp-prices{display:flex;justify-content:space-between;gap:2mm;padding:2mm 0;border-block:.55pt solid var(--line);margin:2mm 0 1mm}
+  #jp-head .jp-prices b{display:block;font-size:11pt}
+  #jp-head .jp-prices div:first-child b{color:var(--accent)}
+  #jp-head small,#jp-head .jp-caption{color:var(--muted);font-size:8pt}
+  #itinerary .it-day{padding:2.6mm 0 1mm;margin:1mm 0;background:none;box-shadow:none;border:0;border-top:.7pt solid var(--line);border-radius:0}
+  #itinerary .it-day:first-of-type{border:0}
+  #itinerary .it-day>.muted{float:right;font-size:8.5pt;margin:1mm 0 1mm 4mm}
+  #itinerary .it-day h2,#jp-tail h2{color:var(--accent);font-size:14pt;line-height:1.22;margin:0 0 2mm}
+  #itinerary ol.it-track{padding:0;margin:0;clear:both}
+  #itinerary .it-track li,#itinerary .it-option{display:grid;grid-template-columns:40mm minmax(0,1fr);gap:0 4mm;padding:0;border:0;margin:0 0 1.6mm;align-items:start;background:none}
+  #itinerary .it-track li::before{display:none}
+  #itinerary .it-track li:last-child{margin-bottom:0}
+  #itinerary .it-option{margin-top:1.6mm}
+  #itinerary .it-track .it-row,#itinerary .it-option strong{display:block;color:var(--muted);font-size:9pt}
+  #itinerary .it-track p,#itinerary .it-option p,#itinerary li .it-warn{grid-column:2;margin:0}
+  #itinerary .it-warn{margin:2mm 0;border-radius:0;padding:1mm 2mm;font-size:9pt}
+  #jp-tail h2{margin-top:4mm;padding-top:3mm;border-top:1pt solid var(--accent)}
+  #jp-tail h3{margin:0 0 1mm;font-size:10pt;letter-spacing:0}
+  #jp-tail .jp-list{columns:2;column-gap:7mm}
+  #jp-tail .jp-list>section{margin-bottom:2mm}
+  #jp-tail .jp-task{display:flex;gap:1.8mm;align-items:flex-start;font-size:9pt;margin:0 0 1mm}
+  #jp-tail .jp-task span{display:inline-block;width:3mm;height:3mm;margin-top:.5mm;flex:none;text-align:center;border:.75pt solid;line-height:2.5mm}
+  #jp-tail .jp-info{margin-top:2.4mm;font-size:9pt}
+  #jp-tail .jp-info p+p{margin-top:.7mm}
+}

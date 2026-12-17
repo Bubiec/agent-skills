@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JournAI: normalized travel input",
+  "type": "object",
+  "required": ["schema", "id", "version", "title", "people", "terms", "days", "lodgings"],
+  "properties": {
+    "schema": {"type": "integer", "minimum": 1},
+    "id": {"$ref": "#/$defs/text"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"$ref": "#/$defs/text"},
+    "people": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "budgetTarget": {
+      "type": "object", "required": ["min","max","currency"],
+      "properties": {
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "exclusiveMinimum": 0},
+        "currency": {"const": "PLN"}
+      }
+    },
+    "terms": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["start", "end", "label"],
+        "properties": {
+          "start": {"type": "string", "format": "date"},
+          "end": {"type": "string", "format": "date"},
+          "label": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "days": {"type": "array", "items": {"$ref": "#/$defs/section"}},
+    "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}},
+    "cover": {"type": "object"},
+    "checklists": {"type": "object", "additionalProperties": {"$ref": "#/$defs/texts"}},
+    "sources": {
+      "type": "array", "items": {
+        "type": "object", "required": ["id", "title", "url", "checked"],
+        "properties": {
+          "id": {"$ref": "#/$defs/text"},
+          "title": {"$ref": "#/$defs/text"},
+          "url": {"type":"string", "pattern":"^https?://[^\\s]+$"},
+          "checked": {"type":"string", "format":"date"}
+        }
+      }
+    },
+    "lodgings": {
+      "type": "array", "items": {
+        "type": "object", "required": ["name", "prices"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "prices": {"type": "array", "items": {"type": ["number", "null"], "exclusiveMinimum": 0}},
+          "includesTax": {"type":"boolean"},
+          "lat": {"type": ["number", "null"], "minimum": -90, "maximum": 90},
+          "lon": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+          "photos": {"$ref": "#/$defs/texts"}
+        }
+      }
+    },
+    "places": {"type": "array", "items": {"type":"object", "required":["name"]}},
+    "calculator": {
+      "type": "object",
+      "properties": {
+        "rate": {"type":"number", "exclusiveMinimum":0},
+        "cars": {"type":"integer", "minimum":0, "maximum":100},
+        "passive": {"type":"integer", "minimum":0}
+      }
+    },
+    "costs": {
+      "type": "array", "items": {
+        "type": "object", "required": ["id", "label", "unit", "qty", "currency"],
+        "properties": {
+          "id": {"$ref":"#/$defs/text"},
+          "unit": {"type":"number", "minimum":0},
+          "qty": {"type":"number", "minimum":0},
+          "currency": {"type":"string", "pattern":"^[A-Z]{3}$"}
+        }
+      }
+    },
+    "passRates": {"$ref":"#/$defs/rates"},
+    "localPassRates": {"$ref":"#/$defs/rates"}
+  },
+  "$defs": {
+    "rates": {"type":"array", "minItems":1, "prefixItems":[{"const":0}], "items":{"type":["number","null"], "minimum":0}},
+    "text": {"type":"string", "minLength":1},
+    "texts": {"type":"array", "items":{"type":"string"}},
+    "section": {
+      "type":"object", "required":["id","title","items"],
+      "properties": {
+        "id":{"$ref":"#/$defs/text"},
+        "title":{"$ref":"#/$defs/text"},
+        "items":{"$ref":"#/$defs/texts"},
+        "date":{"type":["string","null"], "format":"date"},
+        "labels":{"$ref":"#/$defs/texts"}
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ Skills for AI agents that read `SKILL.md` (Claude Code, Codex and others), taken
 
 | Skill | What it does |
 |---|---|
+| <img src="plugins/journai/skills/journai/assets/icon.svg" width="22" height="22" alt=""> [JournAI](plugins/journai/) | Plan a trip in Polish, compare stays and costs, and export a standalone HTML guide. Includes a browser starter for a single set of dates. |
 | [product-photo-studio](plugins/product-photo-studio/skills/product-photo-studio/SKILL.md) | Product images from a real product photo with Gemini on Vertex AI: an intake interview, a modular prompt builder with colour and logo locks, free request previews, local request limits and a review checklist. |
 | [checklist-card](plugins/checklist-card/skills/checklist-card/SKILL.md) | Turns any checklist from notes, a document or a photo into a printable 5-step double-sided card, 76 x 86 mm on A4, without inventing steps. The format comes from a prototype of the [Biohac magnetic checklist](https://biohac.pl/p/checklista-biohac-5-krokow) that has not been fit-tested yet. |
 | [idiotproof-instructions](plugins/idiotproof-instructions/skills/idiotproof-instructions/SKILL.md) | Zero-friction manual instructions when an agent hits a human-only auth, billing, or dashboard wall: direct URLs with UI fallbacks, per-step time estimates, shell-native commands, gitignored secret handoff, and a clear resume trigger. |
@@ -180,6 +181,7 @@ Use your own product references for commercial work.
 /plugin install product-photo-studio@bubiec
 /plugin install checklist-card@bubiec
 /plugin install idiotproof-instructions@bubiec
+/plugin install journai@bubiec
 ```
 
 **Codex**: copy a skill folder, such as `plugins/product-photo-studio/skills/product-photo-studio`, into `~/.codex/skills/`.
@@ -228,6 +230,8 @@ Local counters are not a billing cap. They apply only to processes sharing the s
 No credentials live in this repository or in any job file. Image generation authenticates with Google Application Default Credentials on your machine. Every push is scanned for secrets.
 
 ## License
+
+The entire [JournAI plugin](plugins/journai/), including instructions, documentation and assets, is licensed under [MIT](plugins/journai/skills/journai/LICENSE). The following defaults apply to the rest of the repository.
 
 - Code (`*.py`, workflows): [MIT](LICENSE).
 - Prompts, modules, documentation and code examples: [CC BY 4.0](LICENSE-CONTENT.md). Use them, change them, sell what you make with them; credit "Szymon Bubała, github.com/Bubiec/agent-skills".

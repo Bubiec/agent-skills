@@ -1,0 +1,56 @@
+#dateSwitch{display:flex;align-items:stretch;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:2px}
+#dateSwitch button,#closeTerms{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px;gap:8px;color:var(--accent)}
+#dateSwitch button{border:0;border-radius:9px}
+#dateSwitch :is(#prevTerm,#nextTerm),#closeTerms{flex:none;width:40px}
+#dateSwitch button:enabled:hover,#closeTerms:hover{background:var(--tint)}
+#prevTerm svg{transform:rotate(90deg)}
+#nextTerm svg{transform:rotate(-90deg)}
+#dateSwitch #term{flex:1;min-width:0;border-inline:1px solid var(--line);border-radius:0;color:var(--ink);padding-inline:12px;line-height:1.2;font-variant-numeric:tabular-nums}
+#term svg{color:var(--accent);width:18px}
+#term svg:last-child{width:15px}
+#term i{display:none;font-style:normal}
+#dateNote{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--tint);padding:12px 15px;border-radius:12px;font-size:.9rem;margin-bottom:14px}
+#dateNote button{color:var(--accent);border-color:transparent}
+#notice{pointer-events:none}
+#termDialog{color:var(--ink);background:var(--card);padding:24px;width:min(510px,94vw);max-height:92dvh;border:0;border-radius:21px;overscroll-behavior:contain;box-shadow:0 20px 70px #051f2b33}
+#termDialog::backdrop{background:#071d35a3}
+#termDialog h2{margin:0}
+#dateContext{margin:4px 0 14px}
+#termList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:44dvh;overflow:auto;padding:5px;margin:-5px}
+#termList button{text-align:left;padding:11px 13px;font-variant-numeric:tabular-nums}
+#termList button span{display:flex;gap:4px;justify-content:space-between;align-items:center}
+#termList button small{display:block;font-size:.8rem;margin-top:3px;font-weight:500}
+#termList [aria-pressed=true] small{color:#defdf8}
+#termList .ji{width:16px;height:16px}
+#otherDate{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+#otherDate label{font-size:.92rem;font-weight:700}
+.jd-input{display:flex;gap:8px;margin:6px 0 4px;align-items:stretch}
+#startDate{flex:1;min-width:0;width:100%;min-height:46px;font-size:16px;padding:7px 10px}
+#returnDate{color:var(--muted);font-size:.82rem}
+#offers .st-scroll th button[data-date-col]{padding:6px 5px}
+#offers .st-scroll th button[data-date-col]:not([aria-pressed=true]){color:var(--accent)}
+@media(max-width:940px){
+  #dateSwitch #term{padding-inline:7px}
+  #term svg:first-child{display:none}
+}
+@media(max-width:700px){
+  #dateSwitch #term{padding-inline:4px;gap:4px}
+  #dateSwitch :is(#prevTerm,#nextTerm){width:38px}
+  #termDialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+  #termList button{padding:10px;font-size:.85rem}
+}
+@media(max-width:440px){
+  #term b{display:none}
+  #term i{display:inline;font-size:13px;white-space:nowrap}
+  #dateSwitch #term{gap:2px;padding:1px}
+  #term svg:last-child{width:13px}
+  #carlabel{gap:3px}
+  .toolbar .row{grid-template-columns:minmax(0,1fr) 73px 86px;column-gap:5px}
+  #carlabel select{padding-inline:3px}
+}
+@media(max-width:350px){
+  #term svg:last-child{display:none}
+  #term i{font-size:12px}
+  #termList button{padding:9px 7px;font-size:.79rem}
+  #termList button small{font-size:.75rem}
+}

@@ -66,6 +66,19 @@
         "adhd",
         "secrets"
       ]
+    },
+    {
+      "name": "journai",
+      "description": "Plan trips in Polish with an AI agent. Compare dates, stays and group costs, then build an offline HTML guide and editable JSON.",
+      "version": "0.1.0",
+      "keywords": [
+        "travel",
+        "itinerary",
+        "offline",
+        "polish"
+      ],
+      "source": "./plugins/journai",
+      "category": "productivity"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "name": "journai",
+  "description": "Plan trips in Polish with an AI agent. Compare dates, stays and group costs, then build an offline HTML guide and editable JSON.",
+  "version": "0.1.0",
+  "keywords": [
+    "travel",
+    "itinerary",
+    "offline",
+    "polish"
+  ],
+  "author": {
+    "name": "Szymon Bubała",
+    "url": "https://storekite.ai"
+  },
+  "homepage": "https://github.com/Bubiec/agent-skills/tree/main/plugins/journai",
+  "repository": "https://github.com/Bubiec/agent-skills",
+  "license": "MIT AND CC-BY-4.0"
+}

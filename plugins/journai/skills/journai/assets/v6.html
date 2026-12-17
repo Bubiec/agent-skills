@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>JournAI · Przewodnik</title>
+<style>@CSS@</style>
+</head>
+<body>
+<a class="skip" href="#heading">Przejdź do treści</a>
+<header class="ja-head"><div class="frame row">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#08645F"/><circle cx="29" cy="11" r="3.5" fill="#FFD47C"/><path d="M5 29 16 11l7 12 4-5 8 11H5Z M12 18l4 2 4-2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Journ<span>AI</span></div>
+<span id="saved" class="muted"></span><span class="space"></span>
+<button id="theme" title="Zmień motyw">Motyw</button><button id="manage" class="primary">Plik i eksport</button></div></header>
+<div id="banner"><div class="frame"><small id="region"></small><h1 id="headline"></h1><div id="subtitle"></div></div></div>
+<div class="toolbar"><div class="frame row">
+<div id="dateSwitch" role="group" aria-label="Termin wyjazdu">
+<button id="prevTerm" aria-label="Poprzedni termin"></button>
+<button id="term" aria-haspopup="dialog" aria-controls="termDialog"></button>
+<button id="nextTerm" aria-label="Następny termin"></button>
+</div><label id="carlabel">Auta<select id="cars"></select></label>
+<button id="selected" type="button"></button><button id="price" data-go="budget"></button></div></div>
+<div class="frame shell">
+<nav id="menu" aria-label="Sekcje"></nav>
+<main id="content">
+<div id="starter"></div>
+<div id="heading" tabindex="-1"></div>
+<div id="dateNote" hidden></div>
+<details id="passControls" hidden><summary id="passSummary"></summary><div id="quickPass"></div></details>
+<div id="overview" class="page"></div>
+<div class="page" id="lodging"><div id="mode" class="row"><button id="showList">Lista</button><button id="showMap">Mapa</button></div><div class="split"><div id="stays"></div><div id="map"></div></div></div>
+<div id="itinerary" class="page"></div>
+<div id="budget" class="page"></div>
+<div id="people" class="page"></div>
+<div id="offers" class="page"></div>
+<div id="guide" class="page"></div>
+<div id="packing" class="page"></div>
+<div id="sources" class="page"></div>
+</main></div>
+<dialog id="more" aria-labelledby="moreLabel"><div class="row"><h2 id="moreLabel">Wszystkie sekcje</h2><span class="space"></span><button id="closeMore" aria-label="Zamknij menu">Zamknij</button></div><div id="extraMenu"></div></dialog>
+<dialog id="files" aria-labelledby="fileTitle"><div class="row"><h2 id="fileTitle">Plik i eksport</h2><span class="space"></span><button id="cancelFile">Zamknij</button></div>
+<p class="muted">Ustawienia zostają na tym urządzeniu. Pobierz HTML, by zabrać plan w podróż, lub JSON, żeby wrócić do planowania z AI.</p>
+<div class="grid"><button id="ownerFile" class="primary">HTML z ustawieniami</button><button id="groupFile">HTML dla grupy</button><button id="jsonFile">Eksport JSON</button><button id="readFile">Wczytaj ustawienia</button><button id="printFile">Drukuj plan / PDF</button><button id="resetFile">Wróć do oryginału</button><button id="undoFile">Cofnij</button><button id="redoFile">Ponów</button></div>
+<input type="file" id="importFile" accept=".json" hidden><p id="fileNote" class="muted"></p></dialog>
+<dialog id="termDialog" aria-labelledby="termTitle">
+<div class="row"><h2 id="termTitle">Wybierz termin</h2><span class="space"></span><button id="closeTerms" aria-label="Zamknij wybór terminu"></button></div>
+<p id="dateContext" class="muted"></p>
+<div id="termList"></div>
+<form id="otherDate">
+<label for="startDate">Inna data wyjazdu</label>
+<div class="jd-input"><input id="startDate" type="date" min="1000-01-01" max="9999-12-31" required aria-describedby="returnDate"><button id="useDate" class="primary">Wybierz</button></div>
+<div id="returnDate" aria-live="polite"></div>
+</form></dialog>
+<div id="notice" aria-live="polite" role="status" hidden></div>
+<noscript>Otwórz pobrany plik w przeglądarce z włączonym JavaScriptem.</noscript>
+<script id="trip" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>

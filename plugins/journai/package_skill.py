@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent / "skills" / "journai"
 FILES = {
     "": "SKILL.md LICENSE",
     "agents": "openai.yaml",
-    "assets": "guide.html trip.json v6.css v6.html",
+    "assets": "guide.html icon.svg trip.json v6.css v6.html",
     "references": "flow.md profiles.md start.md",
     "runtime": (
         "boot.js budget.css budget.js core.js dates.css dates.js icons.js "

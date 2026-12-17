@@ -21,6 +21,19 @@ class JournaiTests(unittest.TestCase):
         for key in ("name", "version", "description", "keywords"):
             self.assertEqual(manifest[key], entry[key])
 
+    def test_skill_icon_matches_demo(self):
+        import xml.etree.ElementTree as ET
+
+        settings = (SKILL / "agents/openai.yaml").read_text(encoding="utf-8")
+        for size in ("small", "large"):
+            self.assertIn(f'icon_{size}: "./assets/icon.svg"', settings)
+        icon = ET.parse(SKILL / "assets/icon.svg").getroot()
+        template = (SKILL / "assets/v6.html").read_text(encoding="utf-8")
+        brand = template.split('<div class="brand">', 1)[1].split('</svg>', 1)[0]
+        inline = ET.fromstring(brand + "</svg>")
+        self.assertEqual(icon.attrib["viewBox"], inline.attrib["viewBox"])
+        self.assertEqual([ET.tostring(x) for x in icon], [ET.tostring(x) for x in inline])
+
     def test_package_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "dist"

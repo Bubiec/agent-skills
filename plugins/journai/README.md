@@ -1,4 +1,4 @@
-# JournAI
+# <img src="skills/journai/assets/icon.svg" width="40" height="40" alt=""> JournAI
 
 Zaplanuj wyjazd po polsku i zabierz w drogę jeden plik HTML. Przykład to fikcyjna wyprawa w góry. Cztery osoby jeżdżą na nartach, dwie spacerują. Porównaj terminy i sprawdź, jak zmieni się budżet, kiedy jedna osoba wybierze karnet na dwa dni.
 
